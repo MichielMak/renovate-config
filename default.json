@@ -3,7 +3,8 @@
   "description": "Shared settings for every repository this Renovate instance manages. Repositories use it with \"extends\": [\"github>MichielMak/renovate-config\"] and keep only their own rules.",
   "extends": [
     "config:recommended",
-    ":enableVulnerabilityAlerts"
+    ":enableVulnerabilityAlerts",
+    ":configMigration"
   ],
   "timezone": "Europe/Amsterdam",
   "dependencyDashboard": true,
@@ -29,6 +30,11 @@
     {
       "description": "Wait 3 days before updating GitHub Actions: compromised action releases are usually found and pulled within that window, and pinned digests don't help once Renovate bumps to a bad release. Vulnerability fixes skip this wait.",
       "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "The config validator must not run ahead of the runner: a newer validator can require a config migration (with --strict) that the runner does not understand yet. The runner's Renovate version waits 3 days, so the validator waits 3 days too.",
+      "matchPackageNames": ["renovatebot/pre-commit-hooks"],
       "minimumReleaseAge": "3 days"
     },
     {
