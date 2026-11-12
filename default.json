@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared settings for every repository this Renovate instance manages. Repositories use it with \"extends\": [\"github>MichielMak/renovate-config\"] and keep only their own rules.",
+  "extends": [
+    "config:recommended",
+    ":enableVulnerabilityAlerts"
+  ],
+  "timezone": "Europe/Amsterdam",
+  "dependencyDashboard": true,
+  "reviewers": ["MichielMak"],
+  "labels": ["renovate"],
+  "prHourlyLimit": 6,
+  "prConcurrentLimit": 10,
+  "rebaseWhen": "behind-base-branch",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "addLabels": ["security"],
+    "schedule": ["at any time"],
+    "minimumReleaseAge": "0 hours"
+  },
+  "packageRules": [
+    {
+      "description": "Group GitHub Actions updates and label them",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "groupSlug": "github-actions",
+      "addLabels": ["github-actions"]
+    },
+    {
+      "description": "Wait 3 days before updating GitHub Actions: compromised action releases are usually found and pulled within that window, and pinned digests don't help once Renovate bumps to a bad release. Vulnerability fixes skip this wait.",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "The setup-trivy 'version' input takes a plain tag: Renovate's uses-with extraction has no replaceString here, so pinDigest always fails the branch update",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchPackageNames": ["aquasecurity/trivy"],
+      "pinDigests": false
+    }
+  ]
+}

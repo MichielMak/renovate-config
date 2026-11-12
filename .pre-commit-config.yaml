@@ -1,0 +1,28 @@
+repos:
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 44.227.4
+    hooks:
+      - id: renovate-config-validator
+        args: [--strict]
+        files: "^(default|renovate)\\.json$"
+        verbose: true
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+  # GitHub Actions workflows: actionlint catches syntax, expression and shell
+  # (shellcheck) errors; zizmor catches security problems such as unpinned
+  # actions, template injection and persisted credentials.
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.32.0
+    hooks:
+      - id: zizmor

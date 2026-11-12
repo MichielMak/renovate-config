@@ -1,0 +1,48 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate config for this repository itself: it keeps the Renovate version, the workflow's actions and the pre-commit hooks up to date",
+  "extends": ["local>MichielMak/renovate-config"],
+  "dependencyDashboardTitle": "Renovate Dependency Dashboard (renovate-config)",
+  "enabledManagers": ["github-actions", "pre-commit"],
+  "pre-commit": {
+    "enabled": true
+  },
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Automerge minor, patch and digest updates once every check is green; majors wait for review. Renovate merges the PR itself (platformAutomerge off), so nothing merges before CI has run.",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "The renovate-version workflow input takes a plain tag, so it must not be pinned to a digest",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "pinDigests": false
+    },
+    {
+      "description": "Skip changelog fetching for Renovate's own image: paging through its thousands of releases adds ~2.5 minutes to every run",
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "fetchChangeLogs": "off"
+    },
+    {
+      "description": "Bump the Renovate version and its config validator (pre-commit) in one PR, so CI validates the configs with the Renovate that runs them",
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate", "renovatebot/pre-commit-hooks"],
+      "groupName": "renovate",
+      "groupSlug": "renovate",
+      "addLabels": ["renovate-self"]
+    },
+    {
+      "description": "Label pre-commit hook updates",
+      "matchManagers": ["pre-commit"],
+      "addLabels": ["pre-commit"]
+    },
+    {
+      "description": "The pre-commit manager cannot write a digest into rev:, so pinning fails with 'update failure'",
+      "matchManagers": ["pre-commit"],
+      "pinDigests": false
+    }
+  ]
+}
