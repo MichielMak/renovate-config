@@ -28,8 +28,9 @@
       "fetchChangeLogs": "off"
     },
     {
-      "description": "Bump the Renovate version and its config validator (pre-commit) in one PR, so CI validates the configs with the Renovate that runs them",
+      "description": "Bump the Renovate version and its config validator (pre-commit) in one PR, so CI validates the configs with the Renovate that runs them. Both wait 3 days: the image already does as a GitHub Actions dependency, and without the same wait for the hook the group splits and the validator runs ahead.",
       "matchPackageNames": ["ghcr.io/renovatebot/renovate", "renovatebot/pre-commit-hooks"],
+      "minimumReleaseAge": "3 days",
       "groupName": "renovate",
       "groupSlug": "renovate",
       "addLabels": ["renovate-self"]
