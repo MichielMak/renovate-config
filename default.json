@@ -7,7 +7,6 @@
     ":configMigration"
   ],
   "timezone": "Europe/Amsterdam",
-  "dependencyDashboard": true,
   "reviewers": ["MichielMak"],
   "labels": ["renovate"],
   "prHourlyLimit": 6,
