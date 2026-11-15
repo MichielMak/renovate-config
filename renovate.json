@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Renovate config for this repository itself: it keeps the Renovate version, the workflow's actions and the pre-commit hooks up to date",
   "extends": ["local>MichielMak/renovate-config"],
-  "dependencyDashboardTitle": "Renovate Dependency Dashboard (renovate-config)",
   "enabledManagers": ["github-actions", "pre-commit"],
   "pre-commit": {
     "enabled": true
@@ -10,6 +9,12 @@
   "automergeType": "pr",
   "platformAutomerge": false,
   "packageRules": [
+    {
+      "description": "Look up the Renovate image version from the renovatebot/renovate GitHub releases: ghcr.io gives no release timestamps, so with minimumReleaseAgeBehaviour=timestamp-required every image release stayed pending forever and the runner never got a PR. The releases have the same versions, with timestamps.",
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "renovatebot/renovate"
+    },
     {
       "description": "Automerge minor, patch and digest updates once every check is green; majors wait for review. Renovate merges the PR itself (platformAutomerge off), so nothing merges before CI has run.",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
@@ -19,17 +24,17 @@
       "description": "The renovate-version workflow input takes a plain tag, so it must not be pinned to a digest",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["uses-with"],
-      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate", "renovatebot/renovate"],
       "pinDigests": false
     },
     {
       "description": "Skip changelog fetching for Renovate's own image: paging through its thousands of releases adds ~2.5 minutes to every run",
-      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate", "renovatebot/renovate"],
       "fetchChangeLogs": "off"
     },
     {
       "description": "Bump the Renovate version and its config validator (pre-commit) in one PR, so CI validates the configs with the Renovate that runs them. Both wait 3 days: the image already does as a GitHub Actions dependency, and without the same wait for the hook the group splits and the validator runs ahead.",
-      "matchPackageNames": ["ghcr.io/renovatebot/renovate", "renovatebot/pre-commit-hooks"],
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate", "renovatebot/renovate", "renovatebot/pre-commit-hooks"],
       "minimumReleaseAge": "3 days",
       "groupName": "renovate",
       "groupSlug": "renovate",
