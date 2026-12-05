@@ -45,6 +45,7 @@ env:
     docker-stacks
     open_agb_firm
     flightscanner
+    arl-sentinel
 
 concurrency:
   group: renovate
