@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 5a56741ca1fd4aba1caa988b616a50ea67e42755  # frozen: 45.56.0
+    rev: 7c495fc0f98b6a10acd765fc9641ee5688914736  # frozen: 45.56.2
     hooks:
       - id: renovate-config-validator
         # --no-global: check the files as repository config (with file
